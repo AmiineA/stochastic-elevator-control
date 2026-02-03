@@ -305,7 +305,7 @@ if __name__ == "__main__":
         seed=seed,
         policy = policy,
         Verbose = Verbose,
-        M = 1
+        M = 3
 
     )
 

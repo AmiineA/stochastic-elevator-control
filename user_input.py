@@ -100,7 +100,7 @@ def demander_politique() -> str:
 
 def demander_controleur() -> str:
     while True:
-        rep = input("Choisir le contrôleur : (n) naïf, (d) dynamique (DP), (i) idiot, (o) offline_dp ? ").strip().lower()
+        rep = input("Choisir le contrôleur : (n) naïf, (d) dynamique (DP), (i) idiot, (o) offline_dp, (m) MDP ? ").strip().lower()
         if rep in ("n", "naif", "naïf"):
             return "naif"
         if rep in ("d", "dp", "dyn", "dynamique"):
@@ -109,4 +109,6 @@ def demander_controleur() -> str:
             return "idiot"
         if rep in ("offline_dp", "o", "memoisation"):
             return "offline_dp"
-        print("Erreur : veuillez entrer 'n','d' ou 'i'.")
+        if rep in ("m", "mdp"):
+            return "mdp"
+        print("Erreur : veuillez entrer 'n','d','i','o' ou 'm'.")

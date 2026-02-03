@@ -1,3 +1,4 @@
+from .mdp_controller import mdp_controller
 from .naif_controller import naif_controller
 from .dp_snapshot_controller import dp_controller      
 from .dp_offline_controller import dp_offline_controller
@@ -13,6 +14,7 @@ def get_controller(name: str):
         "dp": dp_controller,
         "idiot": global_fifo_controller,
         "offline_dp": dp_offline_controller,
+        "mdp": mdp_controller,
     }
     try:
         return table[name]

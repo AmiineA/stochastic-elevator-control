@@ -161,7 +161,8 @@ def plot_policy_vs_lambda_grid(SimConfig, run_one_rep, m, n_values, M_values: li
                         warmup=warmup,
                         seed=seed,
                         policy=policy,
-                        Verbose=None
+                        Verbose=None,
+                        M = 3
                     )
                     out = run_one_rep(cfg, controller_type=controller_type)
                     if k == m:
@@ -221,6 +222,8 @@ def plot_convergence_benchmark(SimConfig, run_one_rep, controllers, policies,
                     sim_time=sim_time,
                     seed=seed,
                     policy=policy,
+                    Verbose=None,
+                    M = 4
                 )
                 out = run_one_rep(cfg, controller_type=controller_type)
 
@@ -290,7 +293,7 @@ def benchmark_naif_passive_vs_active_vs_lambda(
     controller_type = "naif"
     policies = ["passive", "active"]
 
-    # λ grid (avoid exactly lambda_crit if you want)
+    # λ grid (optionally avoid lambda_crit exactly)
     lambdas_grid = np.linspace(lambda_min, lambda_crit, n_points)
 
     # reproducible seed stream if seed_base is set
@@ -540,10 +543,10 @@ def benchmark_dp_vs_offlineM_vs_lambda(
 
     return lambdas_grid, results
 
-"""if __name__ == "__main__":
+if __name__ == "__main__":
     from simulation_EA import SimConfig, run_one_rep
-    controllers = ["naif"]
-    policies = ["passive", "active"]
-    n = 6
-    l = 0.01
-    plot_convergence_benchmark(SimConfig, run_one_rep, controllers = controllers, policies = policies, lambdas=l, n = n, reps = 10, sim_time=30_000)"""
+    controllers = ["dp", "mdp"]
+    policies = ["passive"]
+    n = 3
+    l = 0.2
+    plot_convergence_benchmark(SimConfig, run_one_rep, controllers = controllers, policies = policies, lambdas=l, n = n, reps = 10, sim_time=50_000)
