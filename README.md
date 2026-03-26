@@ -39,6 +39,37 @@ The following controllers are implemented and compared:
 - **Offline Dynamic Programming (tabulated DP)**  
   Uses a truncated state representation and memoization to approximate an optimal policy offline, reused across simulation runs.
 
+- **Markov Decision Process (MDP)**  
+  Models the system as an average-cost MDP on a truncated state space (elevator floor + the first `M` destinations queued at each floor), solves it offline with **Howard's policy iteration** (sparse linear solve for policy evaluation, greedy policy improvement, initialised from the nearest-request policy), and uses the resulting state → action table as a controller.
+
+---
+
+## Two-Lift Extension (`two_lifts/`)
+
+The second part of the project studies a **deterministic two-lift system** in the setting of Carlo & Vis (2012): two unit-capacity lifts on the same mast (they cannot pass each other) must execute ordered sequences of storage and retrieval requests, and the objective is to **minimise the makespan**.
+
+The decisions are (i) how storages and retrievals are interleaved, (ii) which lift serves each request, and (iii) how the two lifts are synchronised to avoid interference. The article's method enumerates all interleavings and assigns requests with a 3-request sliding window (3C2), evaluating lift conflicts with a segment-based approximation.
+
+We replace these heuristic components by **exact shortest-path computations** on a unit-time state graph (state = lift positions, service phases and request progress; one edge = one time step; shortest path = optimal schedule), solved by breadth-first search:
+
+| File | Role |
+|---|---|
+| `article_heuristic.py` | Re-implementation of the article's 2C2/3C2 look-ahead heuristics and priority rules |
+| `graph_two_lifts_conflict.py` | Exact synchronisation of two **already assigned** lift queues |
+| `graph_for_conflict_only_heuristic.py` | Article's 3C2 assignment + exact conflict resolution |
+| `fixed_sequence_graph_optimal.py` | Exact assignment + synchronisation for a **fixed merged sequence** |
+| `optimal_graph_heuristic.py` | Exact optimisation of interleaving, assignment and synchronisation (strict start order) |
+| `last_minute_graph.py` | Variant where request order is enforced only when requests are assigned to lifts |
+| `graph2ascenseurs.py` | Early prototype of the two-lift state graph |
+| `benchmark*.py`, `plot_*.py` | Paired random-instance benchmarks and figures; outputs in `two_lifts/results/` |
+
+Main results (50% storages, paired random instances):
+- exact conflict resolution alone: **4–5%** shorter makespans than 3C2-LONGEST;
+- exact assignment on a fixed merged sequence: **8.5–10.7%** shorter, better on **100%** of instances;
+- fully exact optimisation vs. the complete article method: **3–4%** shorter, never worse, at a much higher computational cost.
+
+Run any script from inside the folder, e.g. `cd two_lifts && python benchmark_fixed_sequence.py`.
+
 ---
 
 ## Repository Structure
@@ -55,7 +86,11 @@ The following controllers are implemented and compared:
 │   ├── global_fifo_controller.py
 │   ├── dp_snapshot_controller.py
 │   ├── dp_offline_controller.py
+│   ├── mdp.py                  # MDP model + Howard policy iteration
+│   ├── mdp_controller.py       # Controller using the MDP policy
 │   └── utils.py
+├── two_lifts/                  # Deterministic two-lift extension (see above)
+│   └── results/                # Benchmark outputs (CSV, LaTeX tables, figures)
 ├── Simpy_basic_explanation.md  # Introductory SimPy explanation
 └── README.md
 ```
@@ -85,14 +120,14 @@ You can also read Simpy_basic_explanation.md for an intuitive explanation of the
 - Python >= 3.9
 - simpy
 - numpy
+- scipy (MDP solver)
 - matplotlib
-- random
-- math
+- networkx (two-lift prototype only)
 
 Install dependencies with:
 
 ```bash
-pip install simpy numpy matplotlib random math
+pip install -r requirements.txt
 ```
 
 ---
