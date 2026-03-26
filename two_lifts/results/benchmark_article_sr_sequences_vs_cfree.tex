@@ -1,0 +1,14 @@
+\begin{table}[ht]
+\centering
+\caption{Comparison between the article method and the free-order graph method over 100 random $(S,R)$ instances per block size, with priority rule LONGEST and storage proportion 50\%. For each replication, the article value is the minimum 3C2 makespan over all admissible merges.}
+\begin{tabular}{ccccccc}
+\hline
+Block size & $\overline{C}_{\mathrm{article}}$ & $\overline{C}_{\mathrm{free}}$ & Gain (\%) & Win rate (\%) & Tie rate (\%) & Article better (\%) \\
+\hline
+6 & 69.46 (11.72) & 70.88 (11.51) & -2.04 & 22.00 & 29.00 & 49.00 \\
+8 & 89.89 (12.47) & 91.65 (12.36) & -1.96 & 24.00 & 23.00 & 53.00 \\
+10 & 111.11 (12.41) & 114.38 (12.74) & -2.94 & 20.00 & 7.00 & 73.00 \\
+\hline
+\end{tabular}
+\label{tab:article_vs_cfree_replicated}
+\end{table}

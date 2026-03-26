@@ -1,0 +1,26 @@
+\begin{table}[ht]
+\centering
+\caption{Average makespan for varying priority rules, proportion of storages, and block sizes. Each entry reports mean and standard deviation over 100 independent random $(S,R)$ instances. For each replication, all admissible merges are enumerated and the minimum 3C2 makespan is retained. Storage counts are generated as $s=\lfloor pb\rfloor$ and $r=b-s$.}
+\begin{tabular}{llccc}
+\hline
+Priority rules & Block size & \multicolumn{3}{c}{3C2} \\
+\cline{3-5}
+ & & \multicolumn{3}{c}{Proportion storages} \\
+\cline{3-5}
+ & & 25\%s & 50\%s & 75\%s \\
+\hline
+Priority L1 & 6 & 99.78 23.38 & 84.84 17.15 & 93.88 26.21 \\
+ & 8 & 127.10 28.92 & 114.15 23.84 & 135.91 32.60 \\
+ & 10 & 173.81 42.30 & 139.61 32.28 & 172.52 38.08 \\
+\hline
+Priority L2 & 6 & 81.03 17.46 & 71.90 12.36 & 75.31 14.37 \\
+ & 8 & 102.62 15.11 & 91.12 12.29 & 99.41 16.69 \\
+ & 10 & 121.23 18.15 & 110.34 14.31 & 119.44 17.37 \\
+\hline
+Priority longest & 6 & 79.04 13.65 & 70.84 12.62 & 76.06 13.79 \\
+ & 8 & 100.07 13.55 & 89.05 12.32 & 100.13 15.33 \\
+ & 10 & 125.31 18.79 & 112.09 13.60 & 122.24 15.93 \\
+\hline
+\end{tabular}
+\label{tab:article_sr_sequences_3c2}
+\end{table}

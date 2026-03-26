@@ -1,0 +1,14 @@
+\begin{table}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rcccccccccccccccc}
+\hline
+Block & $s$ & $r$ & Merges & $C_{\mathrm{article}}$ & $C_{\mathrm{free}}$ & Gain (\%) & Article time (s) & $C_{\mathrm{free}}$ time (s) & Windows & Patterns & Cost calls & Cache misses & Graph vertices & Expanded states & Feasible edges & Considered edges \\
+\hline
+14 & 7 & 7 & 3432 & 163.00 & 164.00 & -0.61 & 64.683 & 10.231 & 24024 & 178464 & 181896 & 178464 & 295948 & 293924 & 2054471 & 2140911 \\
+\hline
+\end{tabular}%
+}
+\caption{Full empirical comparison between the exhaustive article benchmark and the free-order graph solver (priority rule LONGEST, storage proportion 50\%). The table reports solution quality, runtime, and empirical search-structure counts for both methods.}
+\label{tab:article_exhaustive_vs_cfree_empirical_full}
+\end{table}

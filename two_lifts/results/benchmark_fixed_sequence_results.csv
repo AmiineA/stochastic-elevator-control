@@ -1,0 +1,5 @@
+block_size,replications,storage_percentage,mean_article_l1,mean_article_l2,mean_article_longest,mean_fixed_sequence_optimal,abs_gain_vs_l1,abs_gain_vs_l2,abs_gain_vs_longest,pct_gain_vs_l1,pct_gain_vs_l2,pct_gain_vs_longest,optimal_better_rate_vs_l1,optimal_better_rate_vs_l2,optimal_better_rate_vs_longest,article_better_rate_vs_l1,article_better_rate_vs_l2,article_better_rate_vs_longest,tie_rate_vs_l1,tie_rate_vs_l2,tie_rate_vs_longest
+24,100,0.5,428.530000,312.970000,315.080000,318.620000,109.910000,-5.650000,-3.540000,25.648146,-1.805285,-1.123524,100.000000,32.000000,37.000000,0.000000,67.000000,61.000000,0.000000,1.000000,2.000000
+48,100,0.5,897.250000,646.810000,657.550000,647.080000,250.170000,-0.270000,10.470000,27.881861,-0.041743,1.592274,100.000000,37.000000,55.000000,0.000000,60.000000,43.000000,0.000000,3.000000,2.000000
+
+OVERALL,100,0.5,662.890000,479.890000,486.315000,482.850000,,,,27.159861,-0.616808,0.712501,100.000000,34.500000,46.000000,0.000000,63.500000,52.000000,0.000000,2.000000,2.000000

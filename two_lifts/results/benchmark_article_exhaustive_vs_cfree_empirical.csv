@@ -1,0 +1,2 @@
+block_size,storage_percentage,priority_rule,storage_count,retrieval_count,merge_count,article_best_makespan,article_runtime_sec,article_windows_total,article_patterns_total,article_cost_calls_total,article_cache_misses_total,c_free_makespan,c_free_runtime_sec,graph_vertices_discovered,graph_states_expanded,graph_edges_considered,graph_feasible_edges,graph_solution_states,graph_solution_actions,gain_pct
+14,0.5,LONGEST,7,7,3432,163.000000,64.682567,24024,178464,181896,178464,164.000000,10.231067,295948,293924,2140911,2054471,165,164,-0.613497

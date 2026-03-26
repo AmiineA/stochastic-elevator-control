@@ -1,0 +1,4 @@
+block_size,storage_percentage,priority_rule,storage_count,retrieval_count,merge_count,replications,mean_article,std_article,mean_c_free,std_c_free,gain_pct,win_rate_c_free,tie_rate,win_rate_article,mean_article_runtime_sec,mean_c_free_runtime_sec
+6,0.5,LONGEST,3,3,20,100,69.460000,11.721878,70.880000,11.505185,-2.044342,22.000000,29.000000,49.000000,0.058737,1.145693
+8,0.5,LONGEST,4,4,70,100,89.890000,12.470486,91.650000,12.356959,-1.957949,24.000000,23.000000,53.000000,0.351136,2.277171
+10,0.5,LONGEST,5,5,252,100,111.110000,12.410402,114.380000,12.743610,-2.943029,20.000000,7.000000,73.000000,1.954474,3.936861
